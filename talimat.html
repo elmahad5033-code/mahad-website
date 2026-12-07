@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>تعليمات صيانة أجهزة الإطفاء — معهد تدريب الحماية المدنية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0b2341;
+    --navy-2:#12325e;
+    --navy-soft:#e8edf5;
+    --red:#c1272d;
+    --red-dark:#9e1f24;
+    --red-soft:#fdf0f0;
+    --bg:#eef1f6;
+    --card:#ffffff;
+    --text:#17233a;
+    --muted:#5a6a84;
+    --border:#d9e0ec;
+    --gold:#e8b33a;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1526;
+      --card:#14233d;
+      --text:#eef2f9;
+      --muted:#a9b7cf;
+      --border:#2a3d5e;
+      --navy-soft:#1b2f52;
+      --red-soft:#2e1a22;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Cairo", system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.9;
+    -webkit-font-smoothing:antialiased;
+  }
+  a,button{min-height:48px}
+
+  /* ===== Header ===== */
+  .topbar{
+    background:var(--navy);
+    color:#fff;
+    border-bottom:5px solid var(--red);
+    padding:20px 18px 18px;
+    text-align:center;
+  }
+  .topbar .emblem{
+    width:54px;height:54px;margin:0 auto 8px;
+    border:2px solid rgba(255,255,255,.35);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--navy-2);
+  }
+  .topbar h2{
+    margin:0;
+    font-size:1.35rem;
+    font-weight:800;
+    line-height:1.5;
+    letter-spacing:0;
+  }
+  .topbar .en{
+    margin:2px 0 0;
+    font-size:.88rem;
+    font-weight:600;
+    letter-spacing:.06em;
+    color:#c9d6ee;
+    direction:ltr;
+  }
+  .topbar .admin{
+    margin:6px 0 0;
+    font-size:.85rem;
+    color:#9fb3d6;
+    font-weight:600;
+  }
+
+  /* ===== Layout ===== */
+  .wrap{
+    max-width:720px;
+    margin:0 auto;
+    padding:18px 14px 36px;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:26px 22px 28px;
+    box-shadow:0 10px 30px rgba(11,35,65,.08);
+  }
+
+  .page-title{
+    text-align:center;
+    margin:2px 0 6px;
+  }
+  .page-title .flame{
+    width:62px;height:62px;margin:0 auto 10px;
+    background:var(--red-soft);
+    border:1.5px solid #f0c9ca;
+    border-radius:16px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  @media (prefers-color-scheme: dark){
+    .page-title .flame{border-color:#4a2b33}
+  }
+  .page-title h1{
+    margin:0;
+    font-size:1.75rem;
+    font-weight:900;
+    color:var(--navy);
+    line-height:1.45;
+  }
+  @media (prefers-color-scheme: dark){
+    .page-title h1{color:#fff}
+  }
+  .page-title .rule{
+    width:72px;height:4px;border-radius:99px;
+    background:var(--red);
+    margin:12px auto 0;
+  }
+  .intro{
+    margin:18px 0 0;
+    font-size:1.06rem;
+    font-weight:600;
+    color:var(--text);
+    text-align:justify;
+  }
+  .intro strong{color:var(--navy)}
+  @media (prefers-color-scheme: dark){ .intro strong{color:#fff} }
+
+  /* ===== Instructions ===== */
+  .steps{
+    list-style:none;
+    margin:22px 0 0;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    counter-reset:step;
+  }
+  .steps li{
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+    background:var(--navy-soft);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:16px 16px 14px;
+  }
+  .steps .num{
+    flex:0 0 auto;
+    width:42px;height:42px;
+    border-radius:50%;
+    background:var(--navy);
+    color:#fff;
+    font-weight:900;
+    font-size:1.15rem;
+    display:flex;align-items:center;justify-content:center;
+    margin-top:2px;
+    box-shadow:0 4px 10px rgba(11,35,65,.25);
+  }
+  .steps li:nth-child(even) .num{background:var(--red)}
+  .steps p{
+    margin:0;
+    font-size:1.02rem;
+    font-weight:700;
+    line-height:1.85;
+  }
+  .steps p b{color:var(--red-dark)}
+  @media (prefers-color-scheme: dark){ .steps p b{color:#ff9a9e} }
+
+  /* ===== Fee ===== */
+  .fee{
+    margin-top:22px;
+    border:2px dashed var(--red);
+    background:var(--red-soft);
+    border-radius:14px;
+    padding:18px 16px;
+    text-align:center;
+  }
+  .fee .label{
+    margin:0;
+    font-size:1rem;
+    font-weight:700;
+    color:var(--muted);
+  }
+  .fee .value{
+    margin:2px 0 0;
+    font-size:1.55rem;
+    font-weight:900;
+    color:var(--red-dark);
+    line-height:1.5;
+  }
+  @media (prefers-color-scheme: dark){ .fee .value{color:#ff8f93} }
+  .fee .value .amount{
+    font-size:2rem;
+    color:var(--navy);
+    background:#fff;
+    border:1px solid #f0c9ca;
+    border-radius:10px;
+    padding:0 12px;
+    display:inline-block;
+    line-height:1.6;
+    margin:0 2px;
+  }
+  @media (prefers-color-scheme: dark){
+    .fee .value .amount{color:#fff;background:#1b2f52;border-color:#4a2b33}
+  }
+
+  .closing{
+    margin:22px 0 0;
+    text-align:center;
+    font-size:1.08rem;
+    font-weight:800;
+    color:var(--navy);
+  }
+  @media (prefers-color-scheme: dark){ .closing{color:#fff} }
+  .closing .orn{
+    display:block;
+    color:var(--red);
+    font-size:1rem;
+    letter-spacing:.4em;
+    margin-top:2px;
+  }
+
+  /* ===== Map CTA ===== */
+  .map-btn{
+    margin-top:22px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    width:100%;
+    background:var(--red);
+    color:#fff;
+    text-decoration:none;
+    font-size:1.25rem;
+    font-weight:900;
+    padding:16px 18px;
+    border-radius:14px;
+    box-shadow:0 10px 22px rgba(193,39,45,.32);
+    transition:background .15s ease, transform .15s ease;
+  }
+  .map-btn:hover{background:var(--red-dark)}
+  .map-btn:active{transform:scale(.99)}
+  .map-btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .map-note{
+    margin:10px 0 0;
+    text-align:center;
+    font-size:.9rem;
+    color:var(--muted);
+    font-weight:600;
+  }
+  .map-note span{direction:ltr;unicode-bidi:embed}
+
+  .foot{
+    text-align:center;
+    margin-top:18px;
+    font-size:.85rem;
+    color:var(--muted);
+    font-weight:600;
+  }
+
+  @media (max-width:480px){
+    .topbar{padding:16px 12px 14px}
+    .topbar h2{font-size:1.18rem}
+    .card{padding:22px 16px 24px;border-radius:16px}
+    .page-title h1{font-size:1.5rem}
+    .intro{font-size:1rem}
+    .steps li{padding:14px 12px}
+    .steps .num{width:38px;height:38px;font-size:1.05rem}
+    .steps p{font-size:.98rem}
+    .fee .value{font-size:1.3rem}
+    .fee .value .amount{font-size:1.7rem}
+    .map-btn{font-size:1.15rem}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .map-btn{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="emblem" aria-hidden="true">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2c1 3-1.5 4.5-2.6 6C8.6 9.2 8 10.4 8 12a4 4 0 0 0 8 0c0-1-.4-1.9-1-2.7-.3 1-.9 1.7-1.7 2.1.3-2.3-.3-5-1.3-7.4Z" fill="#e8b33a"/><path d="M12 22a6.5 6.5 0 0 1-6.5-6.5c0-2.2 1.1-3.9 2.3-5.4C9.3 8.2 11 6.4 11.4 3.6c.1-.5.8-.6 1-.1 1.3 2.7 1.9 5.2 1.5 7.6.5-.4.9-1 1.1-1.8.1-.5.8-.6 1.1-.2 1 1.4 1.4 2.8 1.4 4.4A6.5 6.5 0 0 1 12 22Z" fill="#c1272d" stroke="#fff" stroke-width=".6"/></svg>
+  </div>
+  <h2>معهد تدريب الحماية المدنية</h2>
+  <p class="en">Civil Defense Training Institute</p>
+  <p class="admin">الإدارة العامة للحماية المدنية بالقاهرة</p>
+</header>
+
+<main class="wrap">
+  <article class="card">
+
+    <div class="page-title">
+      <div class="flame" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="13" rx="2" fill="#c1272d"/><path d="M10 7V5.5A1.5 1.5 0 0 1 11.5 4h1A1.5 1.5 0 0 1 14 5.5V7" stroke="#0b2341" stroke-width="1.6"/><path d="M14 4l3-1.5" stroke="#0b2341" stroke-width="1.6" stroke-linecap="round"/><path d="M17 2.5c.8 0 1.5.7 1.5 1.5" stroke="#0b2341" stroke-width="1.4" stroke-linecap="round"/><path d="M12 17.2c-.9-.7-1.5-1.4-1.5-2.3 0-1 .7-1.7 1.5-2.6.8.9 1.5 1.6 1.5 2.6 0 .9-.6 1.6-1.5 2.3Z" fill="#fff"/></svg>
+      </div>
+      <h1>تعليمات صيانة أجهزة الإطفاء</h1>
+      <div class="rule" aria-hidden="true"></div>
+    </div>
+
+    <p class="intro">
+      نفيد سيادتكم بأنه تم عمل منظومة إلكترونية للعمل مع طلبات صيانة
+      أجهزة الإطفاء، ويوجد بعض التعليمات لابد من اتباعها لحسن سير العمل
+      وجودة الخدمة، وهي كالآتي:
+    </p>
+
+    <ol class="steps">
+      <li>
+        <span class="num" aria-hidden="true">١</span>
+        <p>يجب تحديد أعداد وأنواع أجهزة الإطفاء لتحديد سعر الفحص لكل جهاز.</p>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">٢</span>
+        <p>يجب دفع قيمة الفحص المبدئي لجهاز الإطفاء قبل عمل أي صيانات بها.</p>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">٣</span>
+        <p>على الجهة الالتزام باستلام مقايسة الإصلاح خلال ثلاثة أيام، والالتزام بالدفع خلال مدة أقصاها <b>٢١ يومًا</b>.</p>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">٤</span>
+        <p>الالتزام بالحضور لاستلام الطفايات خلال <b>١٥ يومًا</b> من سداد قيمة الإصلاح، ومعرفة أن أعمال الصيانة تنتهي في مدة أقصاها <b>١٥ يومًا</b>.</p>
+      </li>
+    </ol>
+
+    <div class="fee" role="note" aria-label="قيمة الفحص المبدئي">
+      <p class="label">علمًا بأن</p>
+      <p class="value">قيمة الفحص المبدئي للطفاية: <span class="amount">٣٠ جنيهًا</span></p>
+    </div>
+
+    <p class="closing">
+      وتفضلوا بقبول فائق الاحترام
+      <span class="orn" aria-hidden="true">✦ ✦ ✦</span>
+    </p>
+
+    <a class="map-btn" href="https://www.google.com/maps?q=30.0956147,31.2761872&z=17&hl=en" target="_blank" rel="noopener noreferrer">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11Z" fill="#fff"/><circle cx="12" cy="10" r="2.8" fill="#c1272d"/></svg>
+      الموقع على الخريطة
+    </a>
+    <p class="map-note">اضغط الزر لفتح موقع المعهد في خرائط جوجل والوصول إليه بسهولة</p>
+
+  </article>
+
+  <p class="foot">معهد تدريب الحماية المدنية — الإدارة العامة للحماية المدنية بالقاهرة</p>
+</main>
+
+</body>
+</html>
